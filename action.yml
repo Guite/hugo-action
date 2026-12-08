@@ -9,7 +9,7 @@ inputs:
 outputs:
   page_url:
     description: "URL of the deployed Pages site"
-    value: ${{ steps.deployment.outputs.page_url }}
+    value: ${{ steps.deployment.outputs.page_url || steps.deployment-retry1.outputs.page_url || steps.deployment-retry2.outputs.page_url }}
 
 runs:
   using: composite
@@ -46,6 +46,31 @@ runs:
         include-hidden-files: true
 
     # see https://github.com/actions/deploy-pages
+    # The artifact lookup right after the upload intermittently finds nothing
+    # (https://github.com/actions/deploy-pages/issues/451) and re-running the job
+    # cannot recover, so retry within the same run.
     - name: Deploy to GitHub Pages
       id: deployment
+      continue-on-error: true
+      uses: actions/deploy-pages@v5
+
+    - name: Wait before retrying deploy
+      if: steps.deployment.outcome == 'failure'
+      run: sleep 15
+      shell: bash
+
+    - name: Deploy to GitHub Pages (retry 1)
+      id: deployment-retry1
+      if: steps.deployment.outcome == 'failure'
+      continue-on-error: true
+      uses: actions/deploy-pages@v5
+
+    - name: Wait before retrying deploy again
+      if: steps.deployment-retry1.outcome == 'failure'
+      run: sleep 60
+      shell: bash
+
+    - name: Deploy to GitHub Pages (retry 2)
+      id: deployment-retry2
+      if: steps.deployment-retry1.outcome == 'failure'
       uses: actions/deploy-pages@v5

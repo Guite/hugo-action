@@ -29,7 +29,7 @@ jobs:
     steps:
     - name: Checkout, build and deploy
       id: publish
-      uses: Guite/hugo-action@v8
+      uses: Guite/hugo-action@v9
       with:
         access_token: ${{ secrets.CI_ACCESS_TOKEN }}
 ```
