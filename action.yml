@@ -28,7 +28,7 @@ runs:
         # renovate: datasource=github-releases depName=gohugoio/hugo extractVersion=^v(?<version>.+)$
         hugo-version: '0.172.4'
         # renovate: datasource=github-releases depName=sass/dart-sass
-        dart-sass-version: '2.2.0'
+        dart-sass-version: '2.3.0'
 
     - name: Build
       run: |
