@@ -26,7 +26,7 @@ runs:
       uses: peaceiris/actions-hugo@v3
       with:
         # renovate: datasource=github-releases depName=gohugoio/hugo extractVersion=^v(?<version>.+)$
-        hugo-version: '0.172.4'
+        hugo-version: '0.173.1'
         # renovate: datasource=github-releases depName=sass/dart-sass
         dart-sass-version: '2.3.0'
 
